@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent App Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 Agent App Dashboard</h1>
+      <p id="status" class="status">Checking server...</p>
+    </header>
+
+    <main>
+      <!-- Chatbot -->
+      <section class="card chat-card">
+        <h2>💬 Chatbot (Ask Questions)</h2>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input-group">
+          <input type="text" id="chat-input" placeholder="Ask me anything about inventory..." />
+          <button onclick="sendChatMessage()">Send</button>
+        </div>
+        <div id="chat-result" class="result"></div>
+      </section>
+
+      <!-- Health & Ping -->
+      <section class="card">
+        <h2>🏥 Server Status</h2>
+        <button onclick="testHealth()">Health Check</button>
+        <button onclick="testPing()">Ping</button>
+        <div id="health-result" class="result"></div>
+      </section>
+
+      <!-- Agent -->
+      <section class="card">
+        <h2>🤖 Agent Action</h2>
+        <input type="text" id="query" placeholder="Enter query..." value="test">
+        <button onclick="runAgent()">Run Agent</button>
+        <div id="agent-result" class="result"></div>
+      </section>
+
+      <!-- Email Service -->
+      <section class="card">
+        <h2>📧 Send Email</h2>
+        <input type="email" id="email-to" placeholder="To email..." value="maddojupradeep002@gmail.com">
+        <input type="text" id="email-subject" placeholder="Subject..." value="Test Email">
+        <textarea id="email-text" placeholder="Message..." rows="4">Hello from Agent App</textarea>
+        <button onclick="sendEmail()">Send Email</button>
+        <div id="email-result" class="result"></div>
+      </section>
+
+      <!-- Forecast -->
+      <section class="card">
+        <h2>📊 Forecast</h2>
+        <input type="number" id="horizon-days" placeholder="Days ahead..." value="7">
+        <button onclick="runForecast()">Generate Forecast</button>
+        <div id="forecast-result" class="result"></div>
+      </section>
+
+      <!-- Stock Data -->
+      <section class="card">
+        <h2>📦 Stock Management</h2>
+        <input type="text" id="sku" placeholder="SKU...">
+        <input type="number" id="quantity" placeholder="Quantity..." value="100">
+        <input type="text" id="location" placeholder="Location...">
+        <button onclick="addStock()">Add Stock</button>
+        <button onclick="getStocks()">View All Stocks</button>
+        <div id="stock-result" class="result"></div>
+      </section>
+
+      <!-- Sales -->
+      <section class="card">
+        <h2>💰 Sales</h2>
+        <input type="text" id="sale-sku" placeholder="SKU...">
+        <input type="number" id="sale-quantity" placeholder="Quantity sold..." value="1">
+        <button onclick="recordSale()">Record Sale</button>
+        <button onclick="getSales()">View Sales</button>
+        <div id="sales-result" class="result"></div>
+      </section>
+
+      <!-- Purchase Orders -->
+      <section class="card">
+        <h2>🛒 Purchase Orders</h2>
+        <input type="text" id="supplier" placeholder="Supplier name...">
+        <input type="text" id="po-items" placeholder="Items JSON..." value='[{"sku":"SKU001","quantity":50}]'>
+        <button onclick="createPO()">Create PO</button>
+        <button onclick="getPOs()">View POs</button>
+        <div id="po-result" class="result"></div>
+      </section>
+
+      <!-- WhatsApp -->
+      <section class="card">
+        <h2>💬 WhatsApp Message</h2>
+        <textarea id="whatsapp-message" placeholder="Message..." rows="3">Hello from Agent App</textarea>
+        <button onclick="sendWhatsApp()">Send WhatsApp</button>
+        <div id="whatsapp-result" class="result"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Agent App v0.1.0 | Server: http://localhost:3000</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
